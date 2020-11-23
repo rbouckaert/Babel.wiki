@@ -28,7 +28,7 @@ There are two version that do exactly the same: a standalone app (recommended if
 
 # Dollo Annotator Options
 
-* tree: 	NEXUS file containing a tree of interest
+* tree: 	file containing a tree(s) of interest
 * nexus [filename]:	nexus file with binary alignment used to annotate tree. If not specified, the tree is not annotated
 * out [filename]:	file to write annotated tree into, or stdout if not specified (default: [[none]])
 * filter [string]:	specifies which subset (if any) of the sites in the input alignment should be selected. First site is 1.Filter specs are comma separated, either a singleton, a range [from]-[to] or iteration [from]:[to]:[step]; 1-100 defines a range, 1-100 or 1:100:3 defines every third in range 1-100, 1::3,2::3 removes every third site. Default for range [1]-[last site], default for iterator [1]:[last site]:[1]
@@ -46,8 +46,41 @@ to write Dollo-k counts for the range k=1 to 5 into file `Dollo-k.dat` for all t
 
 
 
+# File formats
+
+The tree file can be in NEXUS or Newick format, for example for two trees with like so:
+
+```
+((((a,b),c),d),e);
+((((a,b),c),d),e);
+```
+
+
+The NEXUS file with and alignment should contain binary sequences only. For example for a tree with five taxa this could be like so:
+
+```
+#NEXUS
+begin characters;
+        dimensions nchar=32 ntax=5;
+        format datatype=binary symbols = "01";
+        matrix
+a 0000 0000 0000 0000 1111 1111 1111 1111 
+b 0000 0000 1111 1111 0000 0000 1111 1111 
+c 0000 1111 0000 1111 0000 1111 0000 1111 
+d 0011 0011 0011 0011 0011 0011 0011 0011 
+e 0101 0101 0101 0101 0101 0101 0101 0101 
+;
+end;
+```
+
+
+# Post processing
+
+When annotating a tree, the tree can be visualised with FigTree. To see the reconstruction, select "Branch Label" and choose "dollo" in the drop down box for items that can be displayed.
 
 
 
 
-Citation: R Bouckaert, M Fischer, K Wicke. Combinatorial perspectives on Dollo-k characters in phylogenetics. under review 2020.
+# Citation
+
+R Bouckaert, M Fischer, K Wicke. Combinatorial perspectives on Dollo-k characters in phylogenetics. under review 2020.
